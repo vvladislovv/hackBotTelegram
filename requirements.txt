@@ -1,0 +1,35 @@
+# Основные зависимости для бота
+aiogram==3.4.1
+aiohttp==3.9.5
+aiofiles==23.2.1
+
+# База данных
+asyncpg==0.29.0
+sqlalchemy[asyncio]==2.0.25
+
+# Валидация данных
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Логирование
+loguru==0.7.2
+structlog==23.2.0
+
+# Redis для кеширования
+redis==5.0.1
+
+# Утилиты
+python-dotenv==1.0.0
+python-multipart==0.0.6
+httpx==0.26.0
+
+# Разработка и тестирование
+pytest==7.4.4
+pytest-asyncio==0.23.2
+black==23.12.1
+isort==5.13.2
+flake8==7.0.0
+mypy==1.8.0
+
+# Мониторинг
+prometheus-client==0.19.0

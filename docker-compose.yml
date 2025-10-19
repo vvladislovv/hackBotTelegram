@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hackbot_postgres
+    environment:
+      POSTGRES_DB: hackbot
+      POSTGRES_USER: hackbot_user
+      POSTGRES_PASSWORD: hackbot_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - hackbot_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: hackbot_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - hackbot_network
+
+  bot:
+    build: .
+    container_name: hackbot_bot
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://hackbot_user:hackbot_password@postgres:5432/hackbot
+      - REDIS_URL=redis://redis:6379
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DEBUG=${DEBUG:-false}
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    networks:
+      - hackbot_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  hackbot_network:
+    driver: bridge
